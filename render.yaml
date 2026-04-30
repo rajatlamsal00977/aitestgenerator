@@ -1,0 +1,14 @@
+# Example Render Blueprint: deploy API from Dockerfile at repo root.
+# Adjust env vars in the Render dashboard (do not commit secrets).
+services:
+  - type: web
+    name: ai-qa-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: PROMPTS_DIR
+        value: /app/prompts
